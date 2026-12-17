@@ -1,6 +1,5 @@
 #!/bin/bash
 
-PASS=0
 FAIL=0
 
 TEST=$(./kaina.sh 0)
@@ -42,8 +41,9 @@ else
   FAIL=$((FAIL + 1))
 fi
 
-TEST=$(./kaina.sh)
-if [[ $# -ne 0 ]]; then
+TEST=$(./kaina.sh "")
+STDERR=$?
+if [[ $STDERR -eq 0 ]]; then
   echo "✅ Empty argument PASS"
 else
   echo "❌ Empty argument FAIL"
@@ -54,6 +54,6 @@ if [[ $FAIL -eq 0 ]]; then
   echo "✅ Tests PASSED"
   exit 0
 else
-  echo "❌ TESTS faild"
+  echo "❌ Tests FAILED"
   exit 1
 fi
